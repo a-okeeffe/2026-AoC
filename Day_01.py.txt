@@ -16,13 +16,11 @@ for line in lines:
 # get the highest occurrence codes and multiply them together
 
 mult = 1
-highest_occurrences = max(num_codes.values())
 curr_code = 0
 
-while (max(num_codes.values()) == highest_occurrences):
+for i in range (0,3):
     curr_code = max(num_codes, key=num_codes.get)
     mult = mult * int(curr_code)
-    num_codes[curr_code] = 0
-
+    num_codes.pop(curr_code)
 
 print(mult)
