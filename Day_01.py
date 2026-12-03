@@ -24,3 +24,15 @@ for i in range (0,3):
     num_codes.pop(curr_code)
 
 print(mult)
+
+## part 2
+
+mult2 = 1
+curr_code = 0
+
+for i in range (0,3):
+    curr_code = min(num_codes, key=num_codes.get)
+    mult2 = mult2 * int(curr_code)
+    num_codes.pop(curr_code)
+
+print(mult2)
