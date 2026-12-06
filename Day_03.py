@@ -35,17 +35,23 @@ for i in range(0, len(rows)):
 squares = 0
 for corner in top_lefts:
 # upon further review I don't think I need to know i and j but we'll see what I need for part 2
-    #i = corner[0]
-    #j = corner[1]
+    x = corner[0][0]
+    y = corner[1][0]
     i_list = corner[2]
     j_list = corner[3]
     for i in i_list:
         for j in j_list:
-            if rows[i][j] == '#':
+            if ((i - x)==(j - y)) and (rows[i][j] == '#'):
                 squares = squares + 1
 
 print(squares)
 
+# - confirmed the first for loop is hitting every instance of '#'
+#count = 0
+#for row in rows:
+#    count = count + row.count('#')
+#print(count)
+#print(len(top_lefts))
     
     
             
