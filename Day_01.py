@@ -1,4 +1,4 @@
-Day_01.py
+#Day_01.py
 
 #open the input file and create a dict
 with open(r'inputs/inpt_day01.txt') as file:
