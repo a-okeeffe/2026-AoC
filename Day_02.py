@@ -1,7 +1,7 @@
 Day_02.py
 
 #open the input file and create a dict
-with open(r'inputs/inpt_day01.txt') as file:
+with open(r'inputs/inpt_day02.txt') as file:
     instructions = file.readline()
 
 locations = {
