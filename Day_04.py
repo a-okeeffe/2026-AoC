@@ -34,4 +34,32 @@ for barcode in rows:
 print(mincodes)   
        
        
+megabarcode = ''
+for barcode in rows:
+    megabarcode = megabarcode + barcode
+
+curr_min = 0
+sub = 1
+
+while (sub <= len(megabarcode)) and (curr_min == 0):
+    # splits the barcode into subsections of length sub
+    divs = list(megabarcode[0+i:sub+i] for i in range(0, len(megabarcode), sub))
+    # trying to pattern match with the first subsection
+    match = divs[0]
+    curr_min = sub
+    for item in divs:
+        test_match = item
+        if len(item) < sub:
+            test_match = item + ('?' * (sub - len(item)))
+        for i in range(0, len(item)):
+            if not (match[i] == test_match[i]):
+                if (test_match[i] == '?'):
+                    a = 1
+                elif (match[i] == '?'):
+                    match = match[:i] + test_match[i] + match[i + 1:]
+                else:
+                    curr_min = 0
+    sub = sub + 1
+    
+print(curr_min)
        
