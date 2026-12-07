@@ -54,6 +54,29 @@ print(squares)
 #print(len(top_lefts))
     
     
-            
-#
+ 
+# part 2 - we're looking at rotated squares now
+squares_rot = 0
+# we'll check every square in x > i, y > i for a '#', find x - i, y - i, and then see if
+# x + (x - i), y + (y - i) and the 4th corner exist. Or something like that
+# using top_lefts so I don't have to bother with 'empty' cells
+for item in top_lefts:
+    i = item[0][0]
+    j = item[1][0]
+    for i2 in range(i + 1, len(rows)):
+        for j2 in range(j + 1, len(rows[i])):
+            if rows[i2][j2] == '#':
+                i_delta = i2 - i
+                j_delta = j2 - j
+                i3 = i2 + j_delta
+                j3 = j2 - i_delta
+                i4 = i3 - i_delta
+                j4 = j3 - j_delta
+                if (i3 >= 0) and (j3 >= 0) and (i4 >= 0) and (j4 >= 0) and (i3 < len(rows)) and (j3 < len(rows[0])) and (i4 < len(rows)) and (j4 < len(rows[0])):
+                    if (rows[i3][j3] == '#') and (rows[i4][j4] == '#'):
+                        squares_rot = squares_rot + 1
+                        
+print(squares + squares_rot)
+                        
+    
        
