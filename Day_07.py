@@ -1,5 +1,5 @@
 # Day 7
-with open(r'123.txt') as file:
+with open(r'inputs/inpt_day07.txt') as file:
     instructions = file.read().splitlines()
     # possible lines:
     # SMTH is at x,y
@@ -28,44 +28,46 @@ for line in instructions:
 for instruction in ats:
     locs[instruction[0]] = list(map(int, instruction[3].split(',')))
 
-    #print(fro_bets)
-    while len(fro_bets) > 0:
-        reruns = []
-        for instruction in fro_bets:
-            if (len(instruction) == 5) and (instruction[4] not in known_sites):
-                continue
-            if (len(instruction) == 6) and ((instruction[3] not in known_sites) or (instruction[5] not in known_sites)):
-                continue
-                
-            if ('from' in instruction) and (instruction[4] in locs):
-                coords = []
-                x_delta = instruction[2].split(',')[0]
-                y_delta = instruction[2].split(',')[1]
-                origin = locs[instruction[4]]
-                if x_delta[0] == '+':
-                    coords.append(origin[0] + int(x_delta[1:]))
-                else:
-                    coords.append(origin[0] - int(x_delta[1:]))
-                if y_delta[0] == '+':
-                    coords.append(origin[0] + int(y_delta[1:]))
-                else:
-                    coords.append(origin[0] - int(y_delta[1:]))
-                    
-                locs[instruction[0]] = coords
-                
-            elif ('between' in instruction) and (instruction[3] in locs) and (instruction[5] in locs):
-                if ((instruction[3] not in known_sites) or (instruction[5] not in known_sites)):
-                    continue
-                x1 = locs[instruction[3]][0]
-                y1 = locs[instruction[3]][1]
-                x2 = locs[instruction[5]][0]
-                y2 = locs[instruction[5]][1]
-                
-                coords = [(x1 + x2) / 2, (y1 + y2) / 2]
-                
-                locs[instruction[0]] = coords
+#print(fro_bets)
+while len(fro_bets) > 0:
+    reruns = []
+    for instruction in fro_bets:
+        if (len(instruction) == 5) and (instruction[4] not in known_sites):
+            pass
+        elif (len(instruction) == 6) and ((instruction[3] not in known_sites) or (instruction[5] not in known_sites)):
+            pass
+        elif ('from' in instruction) and (instruction[4] in locs):
+            coords = []
+            x_delta = instruction[2].split(',')[0]
+            y_delta = instruction[2].split(',')[1]
+            origin = locs[instruction[4]]
+            if x_delta[0] == '+':
+                coords.append(origin[0] + int(x_delta[1:]))
             else:
-                reruns.append(instruction)
-            fro_bets = reruns.copy()
+                coords.append(origin[0] - int(x_delta[1:]))
+            if y_delta[0] == '+':
+                coords.append(origin[0] + int(y_delta[1:]))
+            else:
+                coords.append(origin[0] - int(y_delta[1:]))
+                
+            locs[instruction[0]] = coords
+                
+        elif ('between' in instruction) and (instruction[3] in locs) and (instruction[5] in locs):
+            if ((instruction[3] not in known_sites) or (instruction[5] not in known_sites)):
+                continue
+            x1 = locs[instruction[3]][0]
+            y1 = locs[instruction[3]][1]
+            x2 = locs[instruction[5]][0]
+            y2 = locs[instruction[5]][1]
+                
+            coords = [(x1 + x2) / 2, (y1 + y2) / 2]
+                
+            locs[instruction[0]] = coords
+        else:
+            reruns.append(instruction)
+    fro_bets = reruns.copy()
+    print(fro_bets, '\n')
 
 print(locs['SHOVEL'])
+
+
