@@ -32,10 +32,13 @@ for instruction in ats:
 while len(fro_bets) > 0:
     reruns = []
     for instruction in fro_bets:
-        if (len(instruction) == 5) and (instruction[4] not in known_sites):
+        if instruction[0] not in known_sites:
             pass
+        elif (len(instruction) == 5) and (instruction[4] not in known_sites):
+            known_sites.remove(instruction[0])
         elif (len(instruction) == 6) and ((instruction[3] not in known_sites) or (instruction[5] not in known_sites)):
-            pass
+            known_sites.remove(instruction[0])
+            
         elif ('from' in instruction) and (instruction[4] in locs):
             coords = []
             x_delta = instruction[2].split(',')[0]
@@ -66,7 +69,6 @@ while len(fro_bets) > 0:
         else:
             reruns.append(instruction)
     fro_bets = reruns.copy()
-    print(fro_bets, '\n')
 
 print(locs['SHOVEL'])
 
